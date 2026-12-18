@@ -253,7 +253,7 @@ detect_misspelled_options <- function(data, dictionary) {
 #'
 print_misspelled_values <- function(data, misspelled_options) {
   for (option in names(misspelled_options)) { # nolint: return_linter
-    undefined_opts <- data[[option]][[misspelled_options[[option]]]] # nolint: object_usage_linter
+    undefined_opts <- unique(data[[option]][misspelled_options[[option]]]) # nolint: object_usage_linter
     cli::cli_alert_warning(
       tr_("Cannot replace {.val {toString(undefined_opts)}} present in column {.field {option}} but not defined in the dictionary.") # nolint: line_length_linter
     )

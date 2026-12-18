@@ -1,5 +1,11 @@
 # cleanepi (development version)
 
+## Bug fixes
+
+* `print_misspelled_values()` now subsets with `[` so that it works when
+several rows of a column hold misspelled values, and prints each undefined
+value once (#281, @EdsonAscencio).
+
 # cleanepi 1.1.2
 
 ## Bug fixes

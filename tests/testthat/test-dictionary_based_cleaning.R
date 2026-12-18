@@ -110,3 +110,19 @@ test_that("construct_misspelled_report works", {
   expect_identical(res[["column"]], "gender")
   expect_identical(res[["value"]], "femme")
 })
+
+test_that("print_misspelled_values works with multiple row indices", {
+  test_data <- data.frame(
+    gender = c("m", "femme", "femme", "x"),
+    stringsAsFactors = FALSE
+  )
+  msg <- cli::cli_fmt(
+    print_misspelled_values(
+      data = test_data,
+      misspelled_options = list(gender = c(2L, 3L, 4L))
+    )
+  )
+  expect_length(msg, 1L)
+  expect_match(msg, "femme, x", fixed = TRUE)
+  expect_no_match(msg, "femme, femme", fixed = TRUE)
+})
