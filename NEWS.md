@@ -1,5 +1,11 @@
 # cleanepi (development version)
 
+## New features
+
+* Translate messages in the package into Spanish using the {potools}
+package. Users with Spanish set as their R language now receive the console
+messages, warnings and errors in Spanish (#273, @EdsonAscencio).
+
 # cleanepi 1.1.2
 
 ## Bug fixes

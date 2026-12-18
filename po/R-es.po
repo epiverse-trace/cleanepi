@@ -1,0 +1,759 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cleanepi 1.1.2.9000\n"
+"POT-Creation-Date: 2025-10-28 13:10+0000\n"
+"PO-Revision-Date: 2026-12-18 01:54+0000\n"
+"Last-Translator: Edson J Ascencio <edson.ascencio@upch.pe>\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: check_date_sequence.R:64
+msgid ""
+"Found the following unrecognised column name{?s}: {.field "
+"{target_columns[missing_cols]}}."
+msgstr ""
+"Se encontr{?ó/aron} {?el/los} siguiente{?s} nombre{?s} de columna no "
+"reconocido{?s}: {.field {target_columns[missing_cols]}}."
+
+#: check_date_sequence.R:72
+msgid "Insufficient number of columns to compare."
+msgstr "Número insuficiente de columnas para comparar."
+
+#: check_date_sequence.R:73
+msgid ""
+"At least two columns of type {.cls Date} are required for this operation."
+msgstr "Esta operación requiere al menos dos columnas de tipo {.cls Date}."
+
+#: check_date_sequence.R:74
+msgid "Have you provided an invalid column name?"
+msgstr "¿Proporcionó un nombre de columna no válido?"
+
+#: check_date_sequence.R:90
+msgid ""
+"Impossible to check the sequence of the date events due to missing values."
+msgstr ""
+"No es posible verificar la secuencia de las fechas de los eventos debido a "
+"valores faltantes."
+
+#: check_date_sequence.R:99
+msgid ""
+"Cannot check the sequence of date events across {.val "
+"{sum(is.na(order_date))}} rows due to missing data."
+msgstr ""
+"No se puede verificar la secuencia de las fechas de los eventos en {.val "
+"{sum(is.na(order_date))}} filas debido a datos faltantes."
+
+#: check_date_sequence.R:109
+msgid "No incorrect date sequence was detected."
+msgstr "No se detectó ninguna secuencia de fechas incorrecta."
+
+#: check_date_sequence.R:126
+msgid ""
+"Detected {.val {length(bad_order)}} incorrect date sequence{?s} at line{?s}: "
+"{.val {toString(bad_order)}}."
+msgstr ""
+"Hay {.val {length(bad_order)}} secuencia{?s} de fechas incorrecta{?s} en la{?"
+"s} línea{?s}: {.val {toString(bad_order)}}."
+
+#: check_date_sequence.R:127
+msgid ""
+"Enter {.code print_report(data = dat, \"incorrect_date_sequence\")} to access "
+"them, where {.val dat} is the object used to store the output from this "
+"operation."
+msgstr ""
+"Ingrese {.code print_report(data = dat, \"incorrect_date_sequence\")} para "
+"acceder a ellas, donde {.val dat} es el objeto usado para almacenar el "
+"resultado de esta operación."
+
+#: clean_data.R:142
+msgid "Cleaning column names"
+msgstr "Limpiando los nombres de las columnas"
+
+#: clean_data.R:159
+msgid "Replacing missing values with NA"
+msgstr "Reemplazando los valores faltantes por NA"
+
+#: clean_data.R:173
+msgid "Removing constant columns and empty rows"
+msgstr "Eliminando columnas constantes y filas vacías"
+
+#: clean_data.R:190
+msgid "Removing duplicated rows"
+msgstr "Eliminando filas duplicadas"
+
+#: clean_data.R:205
+msgid "Standardizing Date columns"
+msgstr "Estandarizando las columnas de fecha"
+
+#: clean_data.R:226
+msgid "Checking subject IDs format"
+msgstr "Verificando el formato de los ID de los sujetos"
+
+#: clean_data.R:230
+msgid ""
+"You must specify the name of the column that uniquely identifies the "
+"individuals via the {.emph target_columns} argument."
+msgstr ""
+"Debe especificar el nombre de la columna que identifica de forma única a cada "
+"individuo mediante el argumento {.emph target_columns}."
+
+#: clean_data.R:231
+msgid ""
+"Type {.code ?check_subject_ids} to see the help on the corresponding function."
+msgstr ""
+"Escriba {.code ?check_subject_ids} para ver la ayuda de la función "
+"correspondiente."
+
+#: clean_data.R:252
+msgid ""
+"Converting the following {cli::qty(length(target_columns))} column{?s} into "
+"numeric: {.field {toString(target_columns)}}"
+msgstr ""
+"Convirtiendo {cli::qty(length(target_columns))}{?la siguiente columna/las "
+"siguientes columnas} a numérico: {.field {toString(target_columns)}}"
+
+#: clean_data.R:268
+msgid "Performing dictionary-based cleaning"
+msgstr "Realizando la limpieza basada en el diccionario"
+
+#: clean_data.R:280
+msgid "Checking whether date sequences are respected"
+msgstr "Verificando si se respetan las secuencias de fechas"
+
+#: clean_data_helpers.R:84
+msgid "No character column found from the input data."
+msgstr ""
+"No se encontró ninguna columna de tipo carácter en los datos de entrada."
+
+#: clean_data_helpers.R:116
+msgid ""
+"Found {.cls numeric} values that can also be of type {.cls Date} in the "
+"following {cli::qty(length(ambiguous_cols))} column{?s}: {.field "
+"{toString(ambiguous_cols)}}."
+msgstr ""
+"Se encontraron valores de tipo {.cls numeric} que también pueden ser de tipo "
+"{.cls Date} en {cli::qty(length(ambiguous_cols))}{?la siguiente columna/las "
+"siguientes columnas}: {.field {toString(ambiguous_cols)}}."
+
+#: clean_data_helpers.R:117
+msgid ""
+"They can be converted into {.cls Date} using: {.code lubridate::as_date(x, "
+"origin = as.Date(\"1900-01-01\"))}"
+msgstr ""
+"Pueden convertirse a {.cls Date} usando: {.code lubridate::as_date(x, origin "
+"= as.Date(\"1900-01-01\"))}"
+
+#: clean_data_helpers.R:118
+msgid ""
+"where {.val x} represents here the vector of values from the corresponding "
+"column ({.code data$target_column})."
+msgstr ""
+"donde {.val x} representa aquí el vector de valores de la columna "
+"correspondiente ({.code data$target_column})."
+
+#: column_name_standardization.R:65
+msgid ""
+"Cannot rename {cli::qty(length(incorrect_col_names))} {?an/ } unrecognised "
+"column name{?s} specified in {.emph rename} argument: {.val "
+"{toString(incorrect_col_names)}}."
+msgstr ""
+"No es posible renombrar {cli::qty(length(incorrect_col_names))}{?un nombre de "
+"columna no reconocido especificado/los nombres de columna no reconocidos "
+"especificados} en el argumento {.emph rename}: {.val "
+"{toString(incorrect_col_names)}}."
+
+#: column_name_standardization.R:66
+msgid "Make sure that the columns to be renamed are part of the input data."
+msgstr ""
+"Asegúrese de que las columnas que se van a renombrar formen parte de los "
+"datos de entrada."
+
+#: column_name_standardization.R:67
+msgid ""
+"To rename columns, use: {.emph rename = c(new_name1 = 'old_name1', new_name2 "
+"= 'old_name2')}."
+msgstr ""
+"Para renombrar columnas, use: {.emph rename = c(new_name1 = 'old_name1', "
+"new_name2 = 'old_name2')}."
+
+#: column_name_standardization.R:75
+msgid ""
+"The provided replace column {cli::qty(length(existing_cols))} name{?s} "
+"already exist."
+msgstr ""
+"{cli::qty(length(existing_cols))}{?El nombre de columna de reemplazo "
+"proporcionado ya existe/Los nombres de columna de reemplazo proporcionados ya "
+"existen}."
+
+#: column_name_standardization.R:76
+msgid "All new names must be different from existing column names."
+msgstr ""
+"Todos los nombres nuevos deben ser diferentes de los nombres de columna "
+"existentes."
+
+#: column_name_standardization.R:77
+msgid ""
+"You must use {cli::qty(length(existing_cols))} {?a/ } different name{?s} for "
+"the following column{?s}: {.field {toString(existing_cols)}}."
+msgstr ""
+"Debe usar {cli::qty(length(existing_cols))}{?un nombre diferente/nombres "
+"diferentes} para {?la siguiente columna/las siguientes columnas}: {.field "
+"{toString(existing_cols)}}."
+
+#: convert_to_numeric.R:48
+msgid "Automatic detection of columns to convert into numeric failed."
+msgstr ""
+"Falló la detección automática de las columnas que se deben convertir a "
+"numérico."
+
+#: convert_to_numeric.R:49
+msgid "No character column with numeric values found by {.fn scan_data}."
+msgstr ""
+"{.fn scan_data} no encontró ninguna columna de tipo carácter con valores "
+"numéricos."
+
+#: convert_to_numeric.R:50 convert_to_numeric.R:72
+msgid ""
+"Please specify names of the columns to convert into numeric using {.emph "
+"target_columns}."
+msgstr ""
+"Especifique los nombres de las columnas que se deben convertir a numérico "
+"mediante {.emph target_columns}."
+
+#: convert_to_numeric.R:70
+msgid ""
+"Found one or more columns with insuffisient numeric values for automatic "
+"conversion."
+msgstr ""
+"Se encontraron una o más columnas con valores numéricos insuficientes para la "
+"conversión automática."
+
+#: convert_to_numeric.R:71
+msgid ""
+"The percentage of character values must be less than twice the numeric values "
+"for a column to be considered for automatic conversion."
+msgstr ""
+"Para que una columna se considere en la conversión automática, el porcentaje "
+"de valores de tipo carácter debe ser menor que el doble de los valores "
+"numéricos."
+
+#: convert_to_numeric.R:113
+msgid "Found {.val {num_values}} numeric value{?s} in {.field {col}}."
+msgstr "Hay {.val {num_values}} valor{?es} numérico{?s} en {.field {col}}."
+
+#: convert_to_numeric.R:114
+msgid "Please consider the following options:"
+msgstr "Considere las siguientes opciones:"
+
+#: convert_to_numeric.R:115
+msgid "Converting characters into numeric"
+msgstr "Convertir los caracteres a numérico"
+
+#: convert_to_numeric.R:116
+msgid ""
+"Replacing the numeric values by {.val NA} using the {.fn "
+"replace_missing_values} function."
+msgstr ""
+"Reemplazar los valores numéricos por {.val NA} con la función {.fn "
+"replace_missing_values}."
+
+#: convert_to_numeric.R:123
+msgid ""
+"The following column{?s} will be converted into numeric: {.field "
+"{to_numeric}}."
+msgstr ""
+"{?La siguiente columna se convertirá/Las siguientes columnas se convertirán} "
+"a numérico: {.field {to_numeric}}."
+
+#: correct_misspelled_values.R:115
+msgid ""
+"{.emph {toString(data[[col]][multi_match_idx])}} matched equally multiple "
+"words in the {.strong wordlist}"
+msgstr ""
+"{.emph {toString(data[[col]][multi_match_idx])}} coincidió por igual con "
+"varias palabras de la {.strong wordlist}"
+
+#: correct_misspelled_values.R:116
+msgid "Using the first matched word in the {.strong wordlist}."
+msgstr "Se usa la primera palabra coincidente de la {.strong wordlist}."
+
+#: correct_misspelled_values.R:146
+msgid ""
+"{.field {col}} is not a {.cls character} column so cannot be spell checked."
+msgstr ""
+"{.field {col}} no es una columna de tipo {.cls character}, por lo que no se "
+"puede revisar su ortografía."
+
+#: date_standardization_helpers.R:48
+msgid "Unexpected format in the function arguments."
+msgstr "Formato inesperado en los argumentos de la función."
+
+#: date_standardization_helpers.R:49
+msgid ""
+"{.emph first_date} and {.emph last_date} must be of type {.cls Date} or {.cls "
+"character} written in {.emph ISO8601} format ('2024-12-31' for December 31, "
+"2024)."
+msgstr ""
+"{.emph first_date} y {.emph last_date} deben ser de tipo {.cls Date} o {.cls "
+"character} escritos en formato {.emph ISO8601} ('2024-12-31' para el 31 de "
+"diciembre de 2024)."
+
+#: date_standardization_helpers.R:161
+msgid "{.field {cols}} cannot be converted into {.cls Date} due to:"
+msgstr "{.field {cols}} no se puede{?/n} convertir a {.cls Date} debido a:"
+
+#: date_standardization_helpers.R:162
+msgid "insuffisient {.cls Date} values"
+msgstr "valores {.cls Date} insuficientes"
+
+#: date_standardization_helpers.R:163
+msgid "or a high number of values that are outside the specified time frame."
+msgstr ""
+"o un número elevado de valores fuera del intervalo de tiempo especificado."
+
+#: date_standardization_helpers.R:435
+msgid "Expected values with the same format."
+msgstr "Se esperaban valores con el mismo formato."
+
+#: date_standardization_helpers.R:436
+msgid "You've tried to convert values in different formats into {.cls Date}."
+msgstr "Intentó convertir a {.cls Date} valores con formatos diferentes."
+
+#: date_standardization_helpers.R:437
+msgid ""
+"Please specify the formats encountered in your column of interest via the "
+"{.emph format} argument."
+msgstr ""
+"Especifique los formatos encontrados en su columna de interés mediante el "
+"argumento {.emph format}."
+
+#: date_standardization_helpers.R:578
+msgid "Unexpected data type provided to {.fn date_guess} function."
+msgstr "Tipo de dato inesperado proporcionado a la función {.fn date_guess}."
+
+#: date_standardization_helpers.R:579
+msgid ""
+"You can convert the values into {.cls character} to enable format guessing."
+msgstr ""
+"Puede convertir los valores a {.cls character} para permitir la detección del "
+"formato."
+
+#: date_standardization_helpers.R:580
+msgid ""
+"You've tried to guess the date format from values of type other than Date and "
+"character."
+msgstr ""
+"Intentó detectar el formato de fecha a partir de valores de un tipo distinto "
+"de Date y character."
+
+#: date_standardization_helpers.R:600
+msgid "Unable to match formats to target columns."
+msgstr "No es posible asignar los formatos a las columnas objetivo."
+
+#: date_standardization_helpers.R:601
+msgid ""
+"The number of target columns does not match the number of specified formats."
+msgstr ""
+"El número de columnas objetivo no coincide con el número de formatos "
+"especificados."
+
+#: date_standardization_helpers.R:602
+msgid ""
+"Only one format is needed if all target columns contain values of the same "
+"format. Otherwise, one format per target column must be provided."
+msgstr ""
+"Solo se necesita un formato si todas las columnas objetivo contienen valores "
+"con el mismo formato. De lo contrario, debe proporcionarse un formato por "
+"cada columna objetivo."
+
+#: date_standardization_helpers.R:607
+msgid ""
+"The target {cli::qty(length(target_columns))} column{?s} will be standardized "
+"using the format: {.val {format}}."
+msgstr ""
+"{cli::qty(length(target_columns))}{?La columna objetivo se estandarizará/Las "
+"columnas objetivo se estandarizarán} con el formato: {.val {format}}."
+
+#: default_cleanepi_settings.R:48
+msgid ""
+"Found the following unrecognised {cli::qty(length(extra))} argument{?s} to "
+"{.fn clean_data}: {.emph {toString(extra)}}."
+msgstr ""
+"{cli::qty(length(extra))}Se {?encontró el siguiente argumento no reconocido/"
+"encontraron los siguientes argumentos no reconocidos} para {.fn clean_data}: "
+"{.emph {toString(extra)}}."
+
+#: default_cleanepi_settings.R:49
+msgid "{.fn clean_data} does not support arguments other than the defaults."
+msgstr "{.fn clean_data} no admite argumentos distintos de los predeterminados."
+
+#: default_cleanepi_settings.R:50
+msgid "You provided {cli::qty(length(extra))} {?an/ } unexpected argument{?s}."
+msgstr ""
+"Proporcionó {cli::qty(length(extra))}{?un argumento inesperado/argumentos "
+"inesperados}."
+
+#: default_cleanepi_settings.R:51
+msgid "Run {.fn get_default_params} to display the list of default parameters."
+msgstr ""
+"Ejecute {.fn get_default_params} para mostrar la lista de parámetros "
+"predeterminados."
+
+#: dictionary_based_cleaning.R:52
+msgid "Incorrect data dictionary format."
+msgstr "Formato incorrecto del diccionario de datos."
+
+#: dictionary_based_cleaning.R:53
+msgid ""
+"The value for the {.emph dictionary} argument must be a {.cls data.frame} "
+"with the following columns: {.field {toString(all_columns)}}."
+msgstr ""
+"El valor del argumento {.emph dictionary} debe ser un {.cls data.frame} con "
+"las siguientes columnas: {.field {toString(all_columns)}}."
+
+#: dictionary_based_cleaning.R:54
+msgid ""
+"The following columns are mandatory: {.field {toString(mandatory_columns)}}."
+msgstr ""
+"Las siguientes columnas son obligatorias: {.field "
+"{toString(mandatory_columns)}}."
+
+#: dictionary_based_cleaning.R:62
+msgid ""
+"Incorrect column names specified in column {.field grp} of the data "
+"dictionary."
+msgstr ""
+"Se especificaron nombres de columna incorrectos en la columna {.field grp} "
+"del diccionario de datos."
+
+#: dictionary_based_cleaning.R:63
+msgid ""
+"Values in {.field grp} column of the data dictionary must be found in the "
+"input data frame."
+msgstr ""
+"Los valores de la columna {.field grp} del diccionario de datos deben "
+"encontrarse en el data frame de entrada."
+
+#: dictionary_based_cleaning.R:64
+msgid "Did you enter an incorrect column name?"
+msgstr "¿Ingresó un nombre de columna incorrecto?"
+
+#: dictionary_based_cleaning.R:75
+msgid "You can either:"
+msgstr "Puede:"
+
+#: dictionary_based_cleaning.R:76
+msgid ""
+"correct the misspelled {cli::qty(length(misspelled_options))} option{?s} from "
+"the input data, or"
+msgstr ""
+"corregir {cli::qty(length(misspelled_options))}{?la opción mal escrita/las "
+"opciones mal escritas} en los datos de entrada, o"
+
+#: dictionary_based_cleaning.R:77
+msgid ""
+"add {cli::qty(length(misspelled_options))} {?it/them} to the dictionary using "
+"the {.fn add_to_dictionary} function."
+msgstr ""
+"{cli::qty(length(misspelled_options))}agregar{?la/las} al diccionario con la "
+"función {.fn add_to_dictionary}."
+
+#: dictionary_based_cleaning.R:258
+msgid ""
+"Cannot replace {.val {toString(undefined_opts)}} present in column {.field "
+"{option}} but not defined in the dictionary."
+msgstr ""
+"No se puede reemplazar {.val {toString(undefined_opts)}}, presente en la "
+"columna {.field {option}} pero no definido en el diccionario."
+
+#: find_and_remove_duplicates.R:144
+msgid "Found {.val {nrow(dups)}} duplicated row{?s} in the dataset."
+msgstr ""
+"Se encontr{?ó/aron} {.val {nrow(dups)}} fila{?s} duplicada{?s} en el conjunto "
+"de datos."
+
+#: find_and_remove_duplicates.R:145
+msgid ""
+"Use {.code print_report(dat, \"found_duplicates\")} to access them, where "
+"{.val dat} is the object used to store the output from this operation."
+msgstr ""
+"Use {.code print_report(dat, \"found_duplicates\")} para acceder a ellas, "
+"donde {.val dat} es el objeto usado para almacenar el resultado de esta "
+"operación."
+
+#: find_and_remove_duplicates.R:160
+msgid "No duplicates were found."
+msgstr "No se encontraron duplicados."
+
+#: guess_dates.R:86
+msgid "Incorrect value provided to the {.emph order} argument."
+msgstr "Valor incorrecto proporcionado al argumento {.emph order}."
+
+#: guess_dates.R:87
+msgid ""
+"Value for {.emph order} argument must be either a {.cls character} or a {.cls "
+"list} of character vectors."
+msgstr ""
+"El valor del argumento {.emph order} debe ser un {.cls character} o una {.cls "
+"list} de vectores de caracteres."
+
+#: print_report.R:126
+msgid "The {.pkg reactable} package is required for printing the report."
+msgstr "Se requiere el paquete {.pkg reactable} para imprimir el reporte."
+
+#: print_report.R:135
+msgid "No report associated with the input data."
+msgstr "No hay ningún reporte asociado a los datos de entrada."
+
+#: print_report.R:136
+msgid ""
+"At least one data cleaning operation must be applied to the data before "
+"calling {.fn print_report}."
+msgstr ""
+"Debe aplicarse al menos una operación de limpieza de datos antes de llamar a "
+"{.fn print_report}."
+
+#: print_report.R:137
+msgid ""
+"The list of functions in {.pkg cleanepi} can be found at: {.url https://"
+"epiverse-trace.github.io/cleanepi/reference/index.html}."
+msgstr ""
+"La lista de funciones de {.pkg cleanepi} se encuentra en: {.url https://"
+"epiverse-trace.github.io/cleanepi/reference/index.html}."
+
+#: print_report.R:142
+msgid "Incorrect value provided for {.emph format} argument!"
+msgstr "¡Valor incorrecto proporcionado para el argumento {.emph format}!"
+
+#: print_report.R:143
+msgid "Only {.val html} format is currently supported."
+msgstr "Actualmente solo se admite el formato {.val html}."
+
+#: print_report.R:173
+msgid "Generating html report in {.file {temp_dir}}."
+msgstr "Generando el reporte html en {.file {temp_dir}}."
+
+#: remove_constants.R:67
+msgid ""
+"Constant data was not removed. The value for the {.emph cut-off} argument "
+"must be greater than {.emph 0} and less than or equal to {.emph 1}."
+msgstr ""
+"No se eliminaron los datos constantes. El valor del argumento {.emph cut-off} "
+"debe ser mayor que {.emph 0} y menor o igual que {.emph 1}."
+
+#: remove_constants.R:131
+msgid ""
+"Constant data was removed after {.val {nrow(constant_data_report)}} "
+"iteration{?s}."
+msgstr ""
+"Los datos constantes se eliminaron después de {.val "
+"{nrow(constant_data_report)}} iteraci{?ón/ones}."
+
+#: remove_constants.R:132
+msgid ""
+"Enter {.code print_report(dat, \"constant_data\")} for more information, "
+"where {.val dat} represents the object used to store the output from {.fn "
+"remove_constants}."
+msgstr ""
+"Ingrese {.code print_report(dat, \"constant_data\")} para más información, "
+"donde {.val dat} representa el objeto usado para almacenar el resultado de "
+"{.fn remove_constants}."
+
+#: replace_missing_values.R:66
+msgid ""
+"Could not detect the provided missing value {cli::qty(length(na_strings))} "
+"character{?s}."
+msgstr ""
+"{cli::qty(length(na_strings))}No se {?pudo detectar el carácter de valor "
+"faltante proporcionado/pudieron detectar los caracteres de valor faltante "
+"proporcionados}."
+
+#: replace_missing_values.R:67
+msgid ""
+"Does your data contain missing value characters other than the specified ones?"
+msgstr ""
+"¿Sus datos contienen caracteres de valor faltante distintos de los "
+"especificados?"
+
+#: span.R:88
+msgid "Unexpected type in the value for argument {.emph end_date}."
+msgstr "Tipo inesperado en el valor del argumento {.emph end_date}."
+
+#: span.R:89
+msgid ""
+"You provided a name of a column of type {.cls {class(data[[end_date]])}}."
+msgstr ""
+"Proporcionó el nombre de una columna de tipo {.cls {class(data[[end_date]])}}."
+
+#: span.R:90
+msgid ""
+"The value for {.emph end_date} argument must be of type {.cls Date} in {.emph "
+"ISO8601} format."
+msgstr ""
+"El valor del argumento {.emph end_date} debe ser de tipo {.cls Date} en "
+"formato {.emph ISO8601}."
+
+#: standardize_date.R:205
+msgid ""
+"Detected {.val {cli::no(num_multi_format_dates)}} value{?s} that "
+"{cli::qty(num_multi_format_dates)} compl{?ies/y} with multiple formats and "
+"{.val {cli::no(num_outsiders)}} value{?s} that {cli::qty(num_outsiders)} {?is/"
+"are} outside of the specified time frame."
+msgstr ""
+"Hay {.val {cli::no(num_multi_format_dates)}} valor{?es} que "
+"{cli::qty(num_multi_format_dates)}{?es compatible/son compatibles} con varios "
+"formatos y {.val {cli::no(num_outsiders)}} valor{?es} que "
+"{cli::qty(num_outsiders)}{?está/están} fuera del intervalo de tiempo "
+"especificado."
+
+#: standardize_date.R:206
+msgid ""
+"Enter {.code print_report(data = dat, \"date_standardization\")} to access "
+"{cli::qty(num_multi_format_dates)} {?it/them}, where {.val dat} is the object "
+"used to store the output from this operation."
+msgstr ""
+"Ingrese {.code print_report(data = dat, \"date_standardization\")} para "
+"acceder a {cli::qty(num_multi_format_dates)}{?él/ellos}, donde {.val dat} es "
+"el objeto usado para almacenar el resultado de esta operación."
+
+#: standardize_date.R:212
+msgid ""
+"Found {.cls numeric} values that could also be of type {.cls Date} in "
+"{cli::qty(length(ambiguous_cols))} column{?s}: {.field "
+"{toString(ambiguous_cols)}}."
+msgstr ""
+"Se encontraron valores de tipo {.cls numeric} que también podrían ser de tipo "
+"{.cls Date} en {cli::qty(length(ambiguous_cols))}{?la columna/las columnas}: "
+"{.field {toString(ambiguous_cols)}}."
+
+#: standardize_date.R:213
+msgid ""
+"It is possible to convert them into {.cls Date} using: {.code "
+"lubridate::as_date(x, origin = as.Date(\"1900-01-01\"))}"
+msgstr ""
+"Es posible convertirlos a {.cls Date} usando: {.code lubridate::as_date(x, "
+"origin = as.Date(\"1900-01-01\"))}"
+
+#: standardize_date.R:214
+msgid ""
+"where {.val x} represents here the vector of values from these columns "
+"({.code data$target_column})."
+msgstr ""
+"donde {.val x} representa aquí el vector de valores de estas columnas ({.code "
+"data$target_column})."
+
+#: standardize_subject_ids.R:136
+msgid "No incorrect subject id was detected."
+msgstr "No se detectó ningún ID de sujeto incorrecto."
+
+#: standardize_subject_ids.R:168
+msgid ""
+"Detected {.val {num_missing_ids}} missing, {.val {num_duplicated_ids}} "
+"duplicated, and {.val {num_invalide_ids - num_missing_ids}} incorrect subject "
+"IDs."
+msgstr ""
+"ID de sujeto detectados: {.val {num_missing_ids}} faltantes, {.val "
+"{num_duplicated_ids}} duplicados y {.val {num_invalide_ids - "
+"num_missing_ids}} incorrectos."
+
+#: standardize_subject_ids.R:169
+msgid ""
+"Enter {.code print_report(data = dat, \"incorrect_subject_id\")} to access "
+"them, where {.val dat} is the object used to store the output from this "
+"operation."
+msgstr ""
+"Ingrese {.code print_report(data = dat, \"incorrect_subject_id\")} para "
+"acceder a ellos, donde {.val dat} es el objeto usado para almacenar el "
+"resultado de esta operación."
+
+#: standardize_subject_ids.R:170
+msgid ""
+"You can use the {.fn correct_subject_ids} function to correct "
+"{cli::qty(length(bad_rows))} {?it/them}."
+msgstr ""
+"Puede usar la función {.fn correct_subject_ids} para "
+"corregir{cli::qty(length(bad_rows))}{?lo/los}."
+
+#: standardize_subject_ids.R:272
+msgid ""
+"Some IDs specified in the correction table were not found in the input data."
+msgstr ""
+"Algunos ID especificados en la tabla de corrección no se encontraron en los "
+"datos de entrada."
+
+#: standardize_subject_ids.R:273
+msgid ""
+"Values in the {.field from} column of the correction table must be part of "
+"the detected incorrect subject IDs."
+msgstr ""
+"Los valores de la columna {.field from} de la tabla de corrección deben "
+"formar parte de los ID de sujeto incorrectos detectados."
+
+#: utils.R:108
+msgid "`value` to add to `report` attribute cannot be NULL."
+msgstr "El `value` que se agrega al atributo `report` no puede ser NULL."
+
+#: utils.R:109
+msgid "Please specify an object to {.emph value} to be added to {.emph report}."
+msgstr "Especifique un objeto en {.emph value} para agregarlo a {.emph report}."
+
+#: utils.R:146
+msgid ""
+"Could not find the following column name{?s}: {.field "
+"{target_columns[is.na(idx)]}}"
+msgstr ""
+"No se encontr{?ó/aron} {?el/los} siguiente{?s} nombre{?s} de columna: {.field "
+"{target_columns[is.na(idx)]}}"
+
+#: utils.R:147
+msgid ""
+"Please make sure that all specified target columns belong to the input data."
+msgstr ""
+"Asegúrese de que todas las columnas objetivo especificadas pertenezcan a los "
+"datos de entrada."
+
+#: utils.R:158
+msgid "Some column indices are out of bound."
+msgstr "Algunos índices de columna están fuera de rango."
+
+#: utils.R:159
+msgid "Column indices must be between {.val {1}} and {.val {ncol(data)}}."
+msgstr ""
+"Los índices de columna deben estar entre {.val {1}} y {.val {ncol(data)}}."
+
+#: utils.R:160
+msgid "You provided indices for columns that do not exist."
+msgstr "Proporcionó índices de columnas que no existen."
+
+#: utils.R:170
+msgid "Invalid value for {.emph target_columns}."
+msgstr "Valor no válido para {.emph target_columns}."
+
+#: utils.R:171
+msgid ""
+"{.val linelist_tags} only works on {.cls linelist} objects. You can provide a "
+"{.cls vector} of column names for inputs of class {.cls data.frame}."
+msgstr ""
+"{.val linelist_tags} solo funciona con objetos {.cls linelist}. Puede "
+"proporcionar un {.cls vector} de nombres de columna para entradas de clase "
+"{.cls data.frame}."
+
+#: utils.R:185
+msgid "The specified target columns are either constant or empty."
+msgstr "Las columnas objetivo especificadas son constantes o están vacías."
+
+#: utils.R:186
+msgid "Please consider using:"
+msgstr "Considere usar:"
+
+#: utils.R:187
+msgid "the names of columns that are neither constant or empty, or"
+msgstr "los nombres de columnas que no sean constantes ni estén vacías, o"
+
+#: utils.R:188
+msgid "{.fn remove_constants} prior to this cleaning operation."
+msgstr "{.fn remove_constants} antes de esta operación de limpieza."
