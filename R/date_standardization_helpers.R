@@ -112,7 +112,9 @@ date_convert <- function(data, cols, error_tolerance,
   date_standardisation <- NULL
 
   old_dates <- new_dates <- data[[cols]]
-  if (!inherits(data[[cols]], "Date")) {
+  if (inherits(old_dates, "Date")) {
+    new_dates <- date_coerce(old_dates)
+  } else {
     date_guess_res <- date_guess(
       old_dates,
       orders = orders,
@@ -154,7 +156,7 @@ date_convert <- function(data, cols, error_tolerance,
   na_before <- sum(is.na(old_dates))
   na_after <- sum(is.na(new_dates))
   prop_successful <- (nrow(data) - na_after) / (nrow(data) - na_before)
-  if (prop_successful >= (1L - error_tolerance)) {
+  if (is.nan(prop_successful) || prop_successful >= (1L - error_tolerance)) {
     data[[cols]] <- new_dates
   } else {
     cli::cli_inform(c(
@@ -278,7 +280,7 @@ date_guess_convert <- function(data, error_tolerance, timeframe,
     na_before <- sum(is.na(old_dates))
     na_after <- sum(is.na(new_dates))
     prop_successful <- (nrow(data) - na_after) / (nrow(data) - na_before)
-    if (prop_successful >= (1L - error_tolerance)) {
+    if (is.nan(prop_successful) || prop_successful >= (1L - error_tolerance)) {
       data[[i]] <- new_dates
     }
   }
@@ -556,6 +558,23 @@ date_make_format <- function(f1, f2, f3) {
 }
 
 
+#' Coerce date-like objects to Date
+#'
+#' @param x A \code{<Date>}, \code{<IDate>}, \code{<POSIXt>}, or
+#'    \code{<aweek>} vector
+#'
+#' @return A \code{<Date>} vector
+#' @noRd
+#'
+date_coerce <- function(x) {
+  if (inherits(x, "IDate")) {
+    res <- as.Date(as.numeric(x), origin = "1970-01-01")
+    names(res) <- names(x)
+    return(res)
+  }
+  return(as.Date(x))
+}
+
 #' Process date variable
 #'
 #' @param x A \code{<Date>} object
@@ -566,7 +585,7 @@ date_make_format <- function(f1, f2, f3) {
 date_process <- function(x) {
   # If the input is a date already: no guessing needed!
   if (inherits(x, c("Date", "POSIXt", "aweek"))) {
-    return(as.Date(x))
+    return(date_coerce(x))
   }
 
   if (is.factor(x) || is.numeric(x)) {
