@@ -182,3 +182,69 @@ test_that("date_guess works as expected", {
   expect_null(res[["multi_format"]])
   expect_false(res[["found_ambiguous"]])
 })
+
+test_that("standardize_dates coerces IDate columns to Date", {
+  expected_dates <- as.Date(c("2020-01-01", "2020-01-02", NA))
+  idate_col <- structure(as.integer(expected_dates), class = c("IDate", "Date"))
+  df <- data.frame(id = seq_along(expected_dates), date_onset = idate_col)
+
+  dat_targeted <- standardize_dates(df, target_columns = "date_onset")
+  expect_s3_class(dat_targeted[["date_onset"]], "Date", exact = TRUE)
+  expect_identical(dat_targeted[["date_onset"]], expected_dates)
+
+  dat_auto <- standardize_dates(df)
+  expect_s3_class(dat_auto[["date_onset"]], "Date", exact = TRUE)
+  expect_identical(dat_auto[["date_onset"]], expected_dates)
+
+  dat_formatted <- standardize_dates(
+    df,
+    target_columns = "date_onset",
+    format = "%Y-%m-%d"
+  )
+  expect_s3_class(dat_formatted[["date_onset"]], "Date", exact = TRUE)
+  expect_identical(dat_formatted[["date_onset"]], expected_dates)
+
+  span_df <- timespan(
+    dat_targeted,
+    target_column = "date_onset",
+    end_date = as.Date("2020-01-10"),
+    span_unit = "days"
+  )
+  expect_identical(span_df[["span"]], c(9, 8, NA_real_))
+})
+
+test_that("standardize_dates coerces all-NA IDate columns to Date", {
+  expected_na <- as.Date(c(NA_character_, NA_character_))
+  idate_na <- structure(c(NA_integer_, NA_integer_), class = c("IDate", "Date"))
+  df_na <- data.frame(id = seq_along(expected_na), date_onset = idate_na)
+
+  dat_na_targeted <- standardize_dates(df_na, target_columns = "date_onset")
+  expect_s3_class(dat_na_targeted[["date_onset"]], "Date", exact = TRUE)
+  expect_identical(dat_na_targeted[["date_onset"]], expected_na)
+
+  dat_na_auto <- standardize_dates(df_na)
+  expect_s3_class(dat_na_auto[["date_onset"]], "Date", exact = TRUE)
+  expect_identical(dat_na_auto[["date_onset"]], expected_na)
+})
+
+test_that("date_guess handles Date and IDate inputs", {
+  expected_dates <- as.Date(c("2020-01-01", "2020-01-02"))
+  idate_col <- structure(as.integer(expected_dates), class = c("IDate", "Date"))
+
+  res_idate <- date_guess(x = idate_col, column_name = "date_onset")
+  expect_identical(res_idate[["res"]], expected_dates)
+  expect_null(res_idate[["multi_format"]])
+  expect_false(res_idate[["found_ambiguous"]])
+
+  res_date <- date_guess(x = expected_dates, column_name = "date_onset")
+  expect_identical(res_date[["res"]], expected_dates)
+  expect_null(res_date[["multi_format"]])
+  expect_false(res_date[["found_ambiguous"]])
+
+  named_idate <- stats::setNames(idate_col, c("d1", "d2"))
+  res_named <- date_guess(x = named_idate, column_name = "date_onset")
+  expect_identical(
+    res_named[["res"]],
+    stats::setNames(expected_dates, c("d1", "d2"))
+  )
+})

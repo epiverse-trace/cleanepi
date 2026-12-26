@@ -92,8 +92,11 @@ date_guess <- function(x,
   # following types: "Date", "POSIXt", "aweek".
   # If the input is already a date: no guessing needed!
   if (inherits(x, c("Date", "POSIXt", "aweek"))) {
-    x <- as.Date(x)
-    return(x)
+    return(list(
+      res = date_coerce(x),
+      multi_format = NULL,
+      found_ambiguous = FALSE
+    ))
   }
 
   # In this section, we are preventing from the following odd case scenarios:

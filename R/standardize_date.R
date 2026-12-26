@@ -150,10 +150,14 @@ standardize_dates <- function(data,
 
       # loop through the target columns to standardise them
       for (i in seq_along(target_columns)) {
-        data[[target_columns[i]]] <- as.Date(
-          data[[target_columns[i]]],
-          format = format[i]
-        )
+        if (inherits(data[[target_columns[i]]], "Date")) {
+          data[[target_columns[i]]] <- date_coerce(data[[target_columns[i]]])
+        } else {
+          data[[target_columns[i]]] <- as.Date(
+            data[[target_columns[i]]],
+            format = format[i]
+          )
+        }
         # check for outliers and set them to NA
         res <- date_convert(
           data,
